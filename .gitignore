@@ -1,0 +1,4 @@
+# librería de MediaPipe (97 MB): se instala aparte, ver README («Necesita»)
+editor/mp_lib/
+__pycache__/
+*.pyc

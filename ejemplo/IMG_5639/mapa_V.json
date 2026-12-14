@@ -1,0 +1,233 @@
+{
+ "estilo": "herramienta",
+ "subtitulos": {
+  "gancho": {
+   "peq": "me he montado | mi propio",
+   "ids": [
+    0,
+    1,
+    2,
+    3,
+    3,
+    4
+   ],
+   "gigante": "editor",
+   "w_gigante": 5,
+   "hasta": 10,
+   "modo": "escrito"
+  },
+  "momentos": [
+   {
+    "forma": "lista",
+    "w": 26,
+    "como": "carpetas"
+   },
+   {
+    "forma": "lista",
+    "w": 58,
+    "como": "herramienta"
+   },
+   {
+    "forma": "lista",
+    "w": 142,
+    "como": "nota"
+   },
+   {
+    "forma": "bloque",
+    "peq": "y yo digo",
+    "ids": [
+     163,
+     164,
+     165
+    ],
+    "w": 166,
+    "texto": "Sí"
+   },
+   {
+    "forma": "cta",
+    "w": 182,
+    "texto": "editor",
+    "calla": [
+     182
+    ]
+   }
+  ],
+  "cursivas": [
+   17,
+   56,
+   66,
+   116,
+   117,
+   124,
+   143,
+   177
+  ]
+ },
+ "adornos_titulares": [
+  [
+   5,
+   "destello"
+  ],
+  [
+   166,
+   "asterisco"
+  ],
+  [
+   182,
+   "chispas"
+  ]
+ ],
+ "sonidos_titulares": [
+  [
+   5,
+   "pop",
+   0.6
+  ],
+  [
+   182,
+   "pop",
+   0.6
+  ]
+ ],
+ "efectos": [
+  {
+   "tipo": "pasos",
+   "w": 18,
+   "titulos": [
+    "Las carpetas",
+    "Las herramientas",
+    "Tu estilo",
+    "Suelta el bruto",
+    "Revisa y aprueba"
+   ],
+   "hasta": 22
+  },
+  {
+   "tipo": "paso",
+   "w": 23,
+   "n": 1,
+   "de": 5,
+   "titulo": "las carpetas",
+   "hasta": 25
+  },
+  {
+   "tipo": "paso",
+   "w": 51,
+   "n": 2,
+   "de": 5,
+   "titulo": "las herramientas",
+   "hasta": 53
+  },
+  {
+   "tipo": "paso",
+   "w": 74,
+   "n": 3,
+   "de": 5,
+   "titulo": "tu estilo",
+   "hasta": 79
+  },
+  {
+   "tipo": "paso",
+   "w": 97,
+   "n": 4,
+   "de": 5,
+   "titulo": "suelta el bruto",
+   "hasta": 100
+  },
+  {
+   "tipo": "paso",
+   "w": 132,
+   "n": 5,
+   "de": 5,
+   "titulo": "revisa y aprueba",
+   "hasta": 135
+  },
+  {
+   "tipo": "lista",
+   "estilo": "carpetas",
+   "titulo": "Mis carpetas",
+   "items": [
+    [
+     28,
+     "Tomas"
+    ],
+    [
+     32,
+     "Mi estilo"
+    ],
+    [
+     37,
+     "Terminados"
+    ]
+   ],
+   "hasta": 50
+  },
+  {
+   "tipo": "lista",
+   "items": [
+    [
+     81,
+     "colores"
+    ],
+    [
+     83,
+     "letras"
+    ],
+    [
+     85,
+     "pegatinas"
+    ]
+   ],
+   "hasta": 85,
+   "estilo": "palabras"
+  },
+  {
+   "tipo": "zoom",
+   "w": 118,
+   "hasta": 124
+  },
+  {
+   "tipo": "lista",
+   "estilo": "puntos",
+   "titulo": "Antes de enseñármelo",
+   "items": [
+    [
+     141,
+     "no falta ninguna frase"
+    ],
+    [
+     148,
+     "no me voy fuera de cámara"
+    ]
+   ],
+   "hasta": 152
+  },
+  {
+   "tipo": "documento",
+   "w": 171,
+   "titulo": "guía completa",
+   "hasta": 180
+  },
+  {
+   "tipo": "herramienta",
+   "w": 58,
+   "hace": "corta",
+   "titulo": "corta el vídeo",
+   "hasta": 60
+  },
+  {
+   "tipo": "herramienta",
+   "w": 62,
+   "hace": "escribe",
+   "titulo": "escucha y escribe",
+   "hasta": 66
+  },
+  {
+   "tipo": "herramienta",
+   "w": 68,
+   "hace": "camara",
+   "titulo": "mira a cámara",
+   "hasta": 73
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kit de edición</title>
+<meta name="claude:search" content="Guía visual de un kit de edición de vídeo vertical: qué pieza de subtítulo se usa en cada momento y sus opciones animadas en pequeñas pantallas verticales (cómo aparece y cuándo se usa) (gancho, subtítulo de diario, cursiva, momentos especiales y llamada final), con capturas, medidas, colores y normas. Parece una ficha de marca o un libro de estilo para reels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;800&family=Poppins:wght@400;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf3,#1c0d0a);--ink:light-dark(#2d120d,#fff8ca);--soft:light-dark(#6e5650,#d9cfb4);--gra:#6b0b0c;--acc:light-dark(#6b0b0c,#f2b9b0);--panel:light-dark(#ffffff,#2a1611);--line:light-dark(#eadfcc,#4a2e26);--azul:#cde3e8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2{font-family:"Inter Tight",sans-serif;font-weight:800;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(36px,6vw,64px)}
+h2{font-size:clamp(28px,3.6vw,44px)}
+h3{font:600 19px/1.3 Poppins,sans-serif;margin:0 0 .3em}
+em.c{font-family:"Instrument Serif",serif;font-style:italic;font-size:1.25em;font-weight:400}
+p{margin:0 0 .8em;max-width:68ch}
+.soft{color:var(--soft)}
+/* portada */
+.hero{background:var(--gra);color:#fff8ca}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:18px}
+.hero .lead{font-size:20px;color:#fff}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.strip figure{margin:0}
+.strip img{border-radius:12px;aspect-ratio:9/16;object-fit:cover;width:100%}
+.strip figcaption{font-size:13px;margin-top:6px;color:#f6dccf}
+/* línea de tiempo */
+.tl{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:center;margin:10px 0}
+.row b{font-weight:600;font-size:14px}
+.track{position:relative;height:30px;background:light-dark(#f4eee0,#3a221b);border-radius:8px}
+.seg{position:absolute;top:4px;bottom:4px;border-radius:5px;background:var(--gra)}
+.seg.c{background:#b98a7e}.seg.s{background:light-dark(#2d120d,#fff8ca);opacity:.25;top:12px;bottom:12px}
+.seg span{position:absolute;top:-2px;left:4px;font-size:11px;color:#fff;white-space:nowrap}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-left:calc(9em + 12px)}
+/* piezas */
+.pieces{display:grid;gap:22px}
+.piece{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:clamp(16px,3vw,36px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.piece img{border-radius:12px;aspect-ratio:9/16;object-fit:cover;width:100%}
+.piece .tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:99px;background:light-dark(#f6e6e2,#4a1f1a);color:var(--acc);margin:0 6px 8px 0}
+.piece ul{margin:.4em 0 0;padding-left:1.2em}.piece li{margin:.25em 0}
+.when{font-size:18px;font-weight:600;color:var(--acc);margin-bottom:.6em}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.opt{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.opt b{display:block;font-size:15px}
+.piece .head{grid-column:1/-1}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:6px}
+.op{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:light-dark(#fffdf6,#24130f)}
+.op.base{border:2px solid var(--acc)}
+.op h4{font:600 17px/1.3 Poppins,sans-serif;margin:0 0 8px}
+.op h4 small{font-size:12px;font-weight:600;color:var(--acc);margin-left:6px}
+.op dl{margin:0;font-size:14px}.op dt{font-weight:600;color:var(--soft);font-size:12.5px;margin-top:8px}.op dd{margin:2px 0 0}
+.fixed{font-size:14px;margin:12px 0 0;padding:10px 14px;border-radius:12px;background:light-dark(#f6e6e2,#3a1915)}
+.piece2{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
+.piece2 h3{font:800 26px/1.1 "Inter Tight",sans-serif;margin:0 0 6px}
+.scr video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+code{font-size:13px;background:light-dark(#f6e6e2,#3a1915);padding:1px 6px;border-radius:6px}
+.piece2 .when{font-size:17px;font-weight:600;color:var(--acc);margin:0 0 14px}
+.phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.demo{margin:0}
+.scr{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#cfc6bd;border:1px solid var(--line)}
+.demo.base .scr{outline:3px solid var(--acc);outline-offset:2px}
+.scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scr .lay{position:absolute;inset:0}.scr .lay.b{z-index:1}.scr .sil{z-index:2}.scr .lay.f{z-index:3}
+.it{position:absolute;white-space:nowrap;line-height:1}
+.fP{font-family:Poppins,sans-serif;font-weight:600}
+.fG{font-family:"Inter Tight",sans-serif;font-weight:800;letter-spacing:-.04em}
+.fC,.cw{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;-webkit-text-stroke:.025em currentColor}
+.cw{font-size:1.75em;color:#fff8ca;line-height:.6}
+.it .h{color:transparent}
+.card{background:#6b0b0c;color:#fff8ca;font-family:Poppins,sans-serif;font-weight:600;text-align:center;line-height:1.25;padding:.5em .8em;border-radius:.5em;white-space:nowrap}
+.card b{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400;font-size:1.3em}
+.demo figcaption{padding-top:10px;font-size:14px;line-height:1.45}
+.demo h4{font:600 16px/1.3 Poppins,sans-serif;margin:0 0 4px}
+.demo h4 small{font-size:12px;color:var(--acc);margin-left:6px}
+.demo p{margin:0 0 4px}.demo .ref{color:var(--soft);font-size:13px}
+/* normas, medidas, color */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.rules{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.rules li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.rules li b{color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:13px;color:var(--soft)}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.sw div{border-radius:14px;padding:14px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line)}
+.sw big{font:800 34px/1 "Inter Tight",sans-serif}
+.sw small{font-size:13px}
+.nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;padding-top:6px}
+.nav a{color:#fff8ca}
+a{color:var(--acc)}
+@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}.piece{grid-template-columns:minmax(0,1fr)}.piece img{max-width:220px}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);gap:4px}.axis{margin-left:0}.strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="in">
+    <div>
+      <h1>Kit de edición</h1>
+      <p class="lead">Dos partes. <b>Subtítulos</b>: cinco piezas, cada una para un momento. <b>Efectos y plantillas</b>: ordenados por lo que quieres contar, con varias opciones cada uno.</p>
+      <p>Hecho a partir de las 9 referencias y tus correcciones. Lo que cambia entre vídeos es la <em class="c">variedad</em>; las letras, tamaños y colores no se tocan.</p>
+      <nav class="nav"><a href="#mapa">Mapa del vídeo</a><a href="#piezas">1 · Subtítulos</a><a href="#efectos">2 · Efectos y plantillas</a><a href="#normas">Normas</a><a href="#color">Color de detrás</a><a href="#medidas">Medidas</a></nav>
+    </div>
+    <div class="strip">
+      <figure><img src="img/gancho.jpg" alt="Gancho: titular con gigante detrás de la cabeza"><figcaption>Gancho</figcaption></figure>
+      <figure><img src="img/diario.jpg" alt="Subtítulo de diario al lado de la cabeza"><figcaption>Subtítulo de diario</figcaption></figure>
+      <figure><img src="img/especial.jpg" alt="Momento especial: gigante detrás"><figcaption>Momento especial</figcaption></figure>
+      <figure><img src="img/final.jpg" alt="Llamada final escrita"><figcaption>Llamada final</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<section class="band" id="mapa">
+  <div class="in">
+    <h2>Dónde va cada pieza en un vídeo de 1 minuto</h2>
+    <p class="soft">El vídeo de ejemplo (IMG_5638, 65 s). El subtítulo está siempre; lo demás aparece pocas veces y respira.</p>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<section class="band" id="piezas" style="padding-top:0">
+  <div class="in">
+    <h2><span class="soft">1 ·</span> Subtítulos: las piezas y sus opciones, en movimiento</h2>
+    <p class="soft">Cada pantallita repite en bucle cómo entra esa opción, sobre un fotograma tuyo: lo granate pasa de verdad por detrás de tu cabeza. La marcada es la base; las demás son para variar entre vídeos. Es una simulación con tus letras; el resultado real es el del vídeo.</p>
+    <div class="pieces" id="pcs"></div>
+  </div>
+</section>
+
+<section class="band" id="efectos" style="padding-top:0">
+  <div class="in">
+    <h2><span class="soft">2 ·</span> Efectos y plantillas, por lo que quieres contar</h2>
+    <p class="soft">Cada clip es el resultado real del programa sobre tu vídeo IMG_5639, en bucle y sin sonido. La marcada es la que sale por defecto; las demás son para variar entre vídeos (nunca la misma dos veces seguidas). En este ejemplo los subtítulos de detrás no se apartan; en el vídeo de verdad sí.</p>
+    <ul class="rules" style="margin:0 0 22px">
+      <li><b>Todo arriba</b>, encima de la cabeza. Si arriba hay algo, espera o se va cuando entra lo siguiente; solo baja si no hay otra.</li>
+      <li><b>Nunca cursiva fina suelta</b> sobre el vídeo ni nada encima del cuerpo: la cursiva va en el subtítulo o sobre una tarjeta.</li>
+      <li><b>No se repite el texto</b>: lo que enseña un gráfico se calla en el subtítulo. <b>Nada se inventa</b> y nunca logos de otras empresas.</li>
+      <li><b>Tono y ritmo</b>: más cálido u oscuro solo donde tú lo pides; zoom en la frase clave; sonidos escasos y suaves (un clic por punto, nunca «ding» ni golpes graves); el subtítulo de diario nunca suena.</li>
+      <li><b>Menos, no más</b>: uno cada 6–10 segundos. La IA solo escribe una línea en el mapa; todo lo demás lo hace el programa.</li>
+    </ul>
+    <div class="pieces" id="fx"></div>
+  </div>
+</section>
+
+<section class="band" id="normas" style="padding-top:0">
+  <div class="in grid2">
+    <div>
+      <h2>Normas que no cambian</h2>
+      <ul class="rules">
+        <li><b>Lo grande siempre detrás</b> de la cabeza. Nunca una letra grande delante; si no cabe, cursiva grande.</li>
+        <li><b>Todo aparece al decirlo</b>. Solo el gancho tiene su propio tiempo.</li>
+        <li><b>Nunca el mismo texto en dos sitios</b> a la vez.</li>
+        <li><b>Minúsculas</b> salvo la primera letra.</li>
+        <li><b>Respirar</b>: entre momento y momento, solo subtítulo.</li>
+        <li>Las referencias deciden <b>cuándo, dónde y cuánto</b>; nunca las letras ni los colores.</li>
+      </ul>
+    </div>
+    <div id="color">
+      <h2>Color de lo de detrás</h2>
+      <p>Sí se puede cambiar. El programa elige solo el color que se lee sobre la pared que hay detrás de ti, siempre de la paleta:</p>
+      <div class="sw">
+        <div style="background:#6b0b0c;color:#fff8ca"><big>Aa</big><small>Granate · pared clara (el de ahora)</small></div>
+        <div style="background:#2d120d;color:#fff8ca"><big>Aa</big><small>Café · pared clara, para alternar</small></div>
+        <div style="background:#fff8ca;color:#2d120d"><big>Aa</big><small>Crema · pared oscura</small></div>
+        <div style="background:#cde3e8;color:#2d120d"><big>Aa</big><small>Azul · pared oscura o efectos</small></div>
+      </div>
+      <p class="soft" style="margin-top:10px">Con tu pared clara, granate y café son los que se leen; crema y azul desaparecerían. Si quieres variedad de color, alternamos granate y café entre momentos.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="medidas" style="padding-top:0">
+  <div class="in">
+    <h2>Medidas en pantalla (vídeo 1080 × 1920)</h2>
+    <div class="scroll">
+      <table class="stack">
+        <thead><tr><th>Pieza</th><th>Letra</th><th>Tamaño</th><th>Dónde</th></tr></thead>
+        <tbody>
+          <tr><td>Subtítulo de diario</td><td>Poppins SemiBold</td><td>≈52 px, una línea</td><td>un lado fijo, junto a la cabeza</td></tr>
+          <tr><td>Cursiva de diario</td><td>Instrument Serif cursiva</td><td>≈90 px</td><td>dentro del subtítulo</td></tr>
+          <tr><td>Gigante (gancho y especiales)</td><td>Inter Tight ExtraBold</td><td>≈300 px, nunca menos de 240</td><td>detrás, ≈85 % del ancho</td></tr>
+          <tr><td>Línea pequeña del bloque</td><td>Poppins SemiBold</td><td>≈1/3 de la gigante</td><td>pegada encima de la gigante</td></tr>
+          <tr><td>Cursiva grande</td><td>Instrument Serif cursiva</td><td>≈220 px</td><td>detrás o delante</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const D=65.5;
+const rows=[
+ ['Gancho',[[0.1,5.0,'titular']]],
+ ['Subtítulo',[[0,65.5,'']],'s'],
+ ['Cursiva',[[2.6,3.4,''],[6.7,7.3,''],[9.6,10.3,''],[14.7,15.4,''],[22,22.6,''],[32.1,32.8,''],[36.2,37.2,''],[50.2,50.8,''],[54.4,55.4,''],[57.3,58.4,'']],'c'],
+ ['Especiales',[[19.5,20.3,'cursiva'],[25.2,26.6,'gigante'],[39.5,41.4,'bloque'],[43.5,47.4,'lista']]],
+ ['Llamada final',[[61.0,63.2,'escrita']]]
+];
+
+const tl=document.getElementById('tl');
+tl.innerHTML=rows.map(([n,s,k])=>`<div class="row"><b>${n}</b><div class="track">${s.map(([a,b,t])=>`<div class="seg ${k||''}" style="left:${a/D*100}%;width:${Math.max(.8,(b-a)/D*100)}%">${t?`<span>${t}</span>`:''}</div>`).join('')}</div></div>`).join('')+`<div class="axis">${[0,10,20,30,40,50,60].map(x=>`<span>${x} s</span>`).join('')}</div>`;
+}
+</script>
+<script src="demos.js"></script>
+<script src="efectos.js"></script>
+</body>
+</html>
