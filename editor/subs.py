@@ -14,7 +14,7 @@ FIX = {'Cloud.': 'Claude.', 'edits,': 'Edits,', 'CapCat,': 'CapCut,'}
 for x in WD: x['w'] = FIX.get(x['w'], x['w'])
 FACE = [o for o in json.load(open('cara.json')) if 'x' in o]
 W_, H_ = 1080, 1920
-TOP, BOT, RIGHT = int(.12 * H_), int(.80 * H_), int(.85 * W_)
+TOP, BOT, RIGHT = max(220, int(.12 * H_)), H_ - 420, min(int(.85 * W_), W_ - 120 - 40)   # franjas de Instagram (normas de Pablo)
 
 # --- fuentes y medida real del ancho del texto
 F = {'P': ('fonts/Poppins-SemiBold.ttf', 'Poppins SemiBold', 0),
@@ -372,6 +372,10 @@ elif ESTILO in ('R', 'G', 'T', 'F'):
                 lines_p = [[w for w in L_ if w != '·'] if L_ and (L_[0] == '·' or L_[-1] == '·') else L_ for L_ in lines_p]
                 ps = int(min(.35 * gs, min(giant_size(' '.join(L_), 1000, 200, 0, 'P') for L_ in lines_p)))
             yp = base - CAP_H * gs - .06 * gs - ps * .36                        # pegada encima de la gigante, sin hueco
+            while ps > 60 and yp - (len(lines_p) - 1) * ps * 1.2 - ps * .6 < TOP:   # franja de Instagram de arriba libre (normas de Pablo): la pequeña se encoge
+                ps = int(ps * .94); yp = base - CAP_H * gs - .06 * gs - ps * .36
+            _top = yp - (len(lines_p) - 1) * ps * 1.2 - ps * .6
+            if _top < TOP: base += TOP - _top; yp += TOP - _top                 # y si aún no cabe, todo el gancho baja (la gigante queda más tras la cabeza)
             pre_p = f'{{\\an5\\pos(540,{yp:.0f})\\bord0\\shad0}}' + tag('P', ps, ac(AREA[0]))
             if len(lines_p) == 2 and HM == 'construye':
                 ys = [yp - ps * 1.05, yp]; ids_clean = [i for w, i in zip(ws_all, p_ids) if w != '·']
@@ -574,8 +578,10 @@ for si, ids in (enumerate(SENT) if ESTILO != 'B' else []):
     left = xl; right = RIGHT - xr
     side = SIDE_FIX if ESTILO == 'F' else ('L' if left >= right else 'R')
     room = (left if side == 'L' else right) if ESTILO == 'F' else max(left, right)
-    center = room < 200
+    center = room < 300   # al lado de la cara solo si caben 2 palabras holgadas; si no, centrado debajo (se veían cortadas en el borde)
     maxw = 860 if center else room - 40
+    if not center and max(width(clean(WD[w]['w']) + ' ', *(('C', CUR_FS) if w in set(CUR_AUTO.get(si, [])) else ('P', SUB_FS))) for w in ids) > maxw:
+        center = True; maxw = 860   # 15-12 (IMG_5643, «herramientas»): si una palabra sola no cabe al lado, la frase va centrada (se salía por el borde)
     cur = set(CUR_F.get(si, [])) if ESTILO == 'F' else set(CUR_AUTO.get(si, [])) if ESTILO in ('A', 'D', 'R', 'G', 'T', 'F') else set(w for w in CURS.get(si, []) if not near_special(WD[w]['ns']))
     # siempre UNA línea (como todas las referencias)
     MAXW_N = 4
@@ -607,7 +613,7 @@ for si, ids in (enumerate(SENT) if ESTILO != 'B' else []):
             pass
         for j, w in enumerate(wo):
             a = WD[w]['ns']; b = WD[wo[j + 1]]['ns'] if j + 1 < len(wo) else c_end
-            if an == 5 and any(a < c1 and b > c0 for c0, c1 in CHEST): continue
+            if an == 5 and any(a < c1 and b > c0 for c0, c1 in CHEST + [tuple(p) for p in ZE.get('pecho', [])]): continue   # nunca texto sobre texto (pastilla del comenta, tarjetas bajadas al pecho)
             if any(a < m1 - .05 and b > m0 + .05 for m0, m1 in MUTE): continue
             if _cruza(a, b, ZE['oculta']): continue   # pantalla sin cara (papel, móvil, antes/después): el efecto enseña las palabras
             parts, sparts = [], []

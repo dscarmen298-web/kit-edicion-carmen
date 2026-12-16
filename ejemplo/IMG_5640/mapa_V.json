@@ -1,0 +1,210 @@
+{
+ "subtitulos": {
+  "gancho": {
+   "peq": "Claude editó | mi",
+   "ids": [
+    0,
+    1,
+    1,
+    2
+   ],
+   "gigante": "vídeo",
+   "w_gigante": 3,
+   "hasta": 13,
+   "modo": "escrito"
+  },
+  "momentos": [
+   {
+    "forma": "lista",
+    "w": 18,
+    "como": "escrito"
+   },
+   {
+    "forma": "gigante",
+    "w": 65,
+    "fin_w": 66,
+    "texto": "En crudo"
+   },
+   {
+    "forma": "lista",
+    "w": 81,
+    "como": "nuestro"
+   },
+   {
+    "forma": "cursiva",
+    "w": 98,
+    "texto": "opciones"
+   },
+   {
+    "forma": "bloque",
+    "peq": "sin que | tú lo",
+    "ids": [
+     109,
+     110,
+     110,
+     111,
+     112
+    ],
+    "w": 113,
+    "texto": "Apruebes"
+   },
+   {
+    "forma": "lista",
+    "w": 133,
+    "como": "cifra"
+   },
+   {
+    "forma": "cta",
+    "w": 148,
+    "texto": "ORDEN",
+    "calla": [
+     149,
+     150
+    ]
+   }
+  ],
+  "cursivas": [
+   10,
+   76,
+   121,
+   139
+  ]
+ },
+ "adornos_titulares": [
+  [
+   3,
+   "destello"
+  ],
+  [
+   113,
+   "asterisco"
+  ],
+  [
+   148,
+   "chispas"
+  ]
+ ],
+ "sonidos_titulares": [
+  [
+   3,
+   "pop",
+   0.6
+  ],
+  [
+   148,
+   "pop",
+   0.6
+  ]
+ ],
+ "efectos": [
+  {
+   "tipo": "escrito",
+   "lineas": [
+    [
+     18,
+     23
+    ]
+   ],
+   "hasta": 23
+  },
+  {
+   "tipo": "escrito",
+   "lineas": [
+    [
+     24,
+     31
+    ]
+   ],
+   "hasta": 31
+  },
+  {
+   "tipo": "partida",
+   "w": 28,
+   "hasta": 33,
+   "toma": 33.1,
+   "a": "toma 1",
+   "b": "toma 2"
+  },
+  {
+   "tipo": "lista",
+   "estilo": "palabras",
+   "items": [
+    [
+     36,
+     "Instagram"
+    ],
+    [
+     38,
+     "TikTok"
+    ],
+    [
+     41,
+     "Claude"
+    ]
+   ],
+   "hasta": 41
+  },
+  {
+   "tipo": "cifra",
+   "w": 48,
+   "texto": "62",
+   "desde": 0,
+   "etiqueta": "sube",
+   "hasta": 50,
+   "cuenta": 0.55
+  },
+  {
+   "tipo": "escrito",
+   "lineas": [
+    [
+     51,
+     56
+    ]
+   ],
+   "hasta": 56
+  },
+  {
+   "tipo": "encima",
+   "w": 53,
+   "hasta": 60,
+   "toma": 65.5
+  },
+  {
+   "tipo": "nuestro",
+   "items": [
+    [
+     81,
+     "letras"
+    ],
+    [
+     84,
+     "colores"
+    ]
+   ],
+   "hasta": 93
+  },
+  {
+   "tipo": "zoom",
+   "w": 115,
+   "hasta": 125
+  },
+  {
+   "tipo": "cifra",
+   "w": 133,
+   "texto": "4",
+   "etiqueta": "versiones",
+   "hasta": 134
+  },
+  {
+   "tipo": "documento",
+   "w": 137,
+   "titulo": "las órdenes exactas",
+   "hasta": 144
+  },
+  {
+   "tipo": "cta",
+   "w": 148,
+   "texto": "ORDEN"
+  }
+ ]
+}

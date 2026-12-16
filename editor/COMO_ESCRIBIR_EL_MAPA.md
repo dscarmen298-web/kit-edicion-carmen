@@ -4,7 +4,7 @@ Leer SOLO `transcripcion.txt` (cada palabra lleva su número: `53:revista`). No 
 El estilo, los colores, las fuentes, la colocación y los sonidos los pone el programa: el mapa solo dice QUÉ y EN QUÉ PALABRA.
 
 ## 1. Tomas falsas — `tomas.json` (antes del corte, leyendo `transcripcion_bruta.txt`)
-Lista de `[inicio, fin]` en segundos del original. Si una frase se repite, se queda SIEMPRE la ÚLTIMA toma, aunque una anterior parezca mejor o diga algo distinto (Carmen, 14-12): todas las anteriores fuera, también los trozos de la toma anterior que la última repite. Las pausas largas en que relee y las palabras «estiradas» las quita solo el programa de cortes.
+Lista de `[inicio, fin]` en segundos del original. Si una frase se repite, se queda SIEMPRE la ÚLTIMA toma, aunque una anterior parezca mejor o diga algo distinto (Carmen, 14-12): todas las anteriores fuera, también los trozos de la toma anterior que la última repite. Las pausas largas en que relee y las palabras «estiradas» las quita solo el programa de cortes. Quitar también las frases que la transcripción **se inventa en los silencios** («Gracias por ver el vídeo», «Gracias», «Subtítulos por…») y los «vale, vale» de antes de empezar o después de acabar.
 Quitar también las frases a medias, «espera, otra vez», y lo que se dice mirando fuera. Si no hay nada que quitar: `[]`.
 
 **Palabras mal oídas — `correcciones.json`** (mismo momento): `{"9": "Claude.", "146": "IA"}` = nº de palabra en `words.json` → texto bueno. Típicas: «Cloud» → «Claude», «la guía» cuando dice «la IA».
@@ -47,7 +47,7 @@ Todos van ARRIBA solos; no poner `zona`. El programa decide solo si algo espera,
 | `nuestro` | nombra algo SUYO de marca: «mis colores, mis letras, mis pegatinas», «mi web/landing» | — | `items [[w,"colores"],[w,"letras"],[w,"pegatinas"],[w,"web"]]`, `hasta`, `img` (solo web) |
 | `lista` | enumera puntos | `puntos` · `carpetas` (archivos) · `palabras` (palabras sueltas, ver abajo) · `tarjeta` | `titulo`, `items [[w,"texto"],…]`, `hasta` |
 | `etiquetas` | niega cosas («ni X ni Y») | papel con tachado | `items [[w,"texto"],…]`, `tacha` w, `calla [ws]` |
-| `cifra` | da un número o resultado | cifra grande | `w, texto, etiqueta` (etiqueta de 2-3 palabras suyas, si no se sale) |
+| `cifra` | da un número o resultado | cifra grande · **cuenta** (si pide «que suba de 0 a 62»: añadir `desde`) | `w, texto, etiqueta` (etiqueta de 2-3 palabras suyas, si no se sale) · `desde`, `cuenta` (segundos, 0,9) |
 | `escrito` / `burbuja` | dice lo que le pide a la IA | caja que se escribe / chat | `lineas [[w_ini,w_fin],…]` / `w, texto, quien` |
 | `texto` | quita una palabra de un guion | guion con cursor | `w, clic, frase, quita, titulo, hasta` |
 | `notificaciones` | mensajes/ventas que llegan | — | `items [[w,"quién","texto"],…]` |
@@ -55,6 +55,8 @@ Todos van ARRIBA solos; no poner `zona`. El programa decide solo si algo espera,
 | `corte` / `antes` / `marco` | bruto contra editado | corte: `normal` · `detras` (más grande, detrás de su cabeza) | `w, corta, hasta` / `w, hasta` / `w, hasta, cabecera, crudo` |
 | `perfil` / `cta` | «sígueme» / «comenta X» | — | `w, clic, hasta` / `w, texto` |
 | `zoom` | frase clave, para acercar | — | `w, hasta` |
+| `partida` | DEMOSTRACIÓN: pide «divide la pantalla», «dos tomas», «antes y después» | la pantalla se parte en grande por la cara, con barra que entra; izquierda otra toma, derecha esta | `w, hasta, toma` (segundo del ORIGINAL de otra toma: una de las quitadas), `a`, `b` (etiquetas, por defecto «toma 1»/«toma 2») |
+| `encima` | DEMOSTRACIÓN: pide «pon un vídeo encima» | otra toma en una ventana a su lado (nunca sobre la cara) | `w, hasta, toma`, `lado` (derecha/izquierda) |
 | `flotantes` / `versiones` | SOLO si hay vídeos suyos en la carpeta | — | `w, videos, hasta` |
 
 **Herramientas: cómo detectarlas leyendo la transcripción.** Nombre propio de app o programa (Whisper, CapCut, Claude, Drive…) → `icono`. Frase que explica qué hace algo («una corta el vídeo», «escucha y escribe», «mira si miro a cámara», «quita los silencios») → `accion` con el `hace` que mejor encaje. Si nombra y describe a la vez, `accion` con `titulo` = el nombre.
@@ -72,3 +74,8 @@ Nada se inventa: textos de tarjetas = palabras que ella dice. Sin logos de otras
 - **No si son 4 o más:** eso es `lista` `puntos`.
 - **Forma:** `pastillas` por defecto; `apiladas` para variar, como mucho una vez por vídeo. Los colores de `apiladas` rotan solos: no pongas `colores` salvo que Carmen pida una pareja.
 - Ejemplo: `{"tipo":"lista","estilo":"palabras","items":[[29,"tomas"],[33,"estilo"],[38,"terminados"]],"hasta":38}`
+
+### Demostraciones (15-12): lo que le pide a Claude, PASA en pantalla
+Si dice lo que le pide a Claude, lo pedido se enseña justo después (como «más cálido» → `color`). Una `escrito` por petición (`lineas` de una sola petición, `hasta` = su última palabra) y detrás su respuesta:
+«divide la pantalla / dos tomas» → `partida` · «pon un vídeo encima» → `encima` · «un número que suba» → `cifra` con `desde` · «añade el logo de X» → `lista` `palabras` con los nombres ESCRITOS (nunca logos) · «más cálido/oscuro» → `color`.
+Si las peticiones van muy seguidas (menos de ~2 s), se quita la caja de esa petición y queda solo la respuesta.

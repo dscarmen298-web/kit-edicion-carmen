@@ -44,6 +44,7 @@ El kit se ordena por **lo que ella quiere comunicar**. Cada función tiene varia
 | **Prueba / resultados** | mensajes, ventas, vídeos | **notificaciones** (Yulimar) · **versiones** (reels lado a lado) · **flotantes** (sus vídeos, Sharon) · **collage** de fotos | `notificaciones` · `versiones` · `flotantes` · `collage` |
 | **Documento / guía** | menciona una guía o plantilla | **documento** | `documento`: `w, titulo` |
 | **Antes / después** | bruto contra editado | **corte** (la toma mala se corta, Arianmy) · **lado a lado** (pantalla granate) · **marco** (se encoge en un lienzo con el crudo) | `corte` · `antes` · `marco` |
+| **Demostración** (15-12) | le pide algo a Claude y tiene que verse | **pantalla partida** en grande con barra (otra toma / esta) · **vídeo encima** (otra toma en ventana a su lado) · **número que cuenta** · nombres de apps **escritos** (nunca logos) | `partida` · `encima` · `cifra` con `desde` · `lista palabras` |
 | **Cierre** | «sígueme», «comenta X» | **perfil** «Seguir → Siguiendo» · **tarjeta** de la palabra clave | `perfil`: `w, clic` · `cta`: `w, texto` |
 | **Ritmo** | frase clave, cambio de tono | **zoom** · sonidos y adornos de titular | `zoom`: `w, hasta` · `sonidos_titulares` · `adornos_titulares` |
 

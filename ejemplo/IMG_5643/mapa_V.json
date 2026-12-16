@@ -1,0 +1,22 @@
+{"subtitulos": {
+  "gancho": {"peq": "estas", "ids": [0], "gigante": "4 cosas", "w_gigante": 1, "hasta": 14, "modo": "escrito"},
+  "momentos": [
+    {"forma": "lista", "w": 16, "como": "pasos"},
+    {"forma": "bloque", "peq": "usa la", "ids": [55, 56], "w": 57, "texto": "Buena"},
+    {"forma": "cta", "w": 126, "texto": "Cuatro", "calla": [127]}
+  ],
+  "cursivas": [20, 33, 76, 98, 110]},
+ "adornos_titulares": [[1, "destello"], [57, "asterisco"], [126, "chispas"]],
+ "sonidos_titulares": [[1, "pop", 0.6], [126, "pop", 0.6]],
+ "efectos": [
+  {"tipo": "pasos", "w": 16, "titulos": ["Corte milimétrico", "Tu última toma", "Vigilante de mirada", "Vigilante de audio"], "hasta": 20},
+  {"tipo": "paso", "w": 21, "n": 1, "de": 4, "titulo": "corte milimétrico", "hasta": 24, "estilo": "etiqueta"},
+  {"tipo": "herramienta", "w": 25, "hace": "corta", "titulo": "quita todos los silencios", "hasta": 39},
+  {"tipo": "paso", "w": 40, "n": 2, "de": 4, "titulo": "tu última toma", "hasta": 54},
+  {"tipo": "paso", "w": 62, "n": 3, "de": 4, "titulo": "vigilante de mirada", "hasta": 67, "estilo": "etiqueta"},
+  {"tipo": "herramienta", "w": 68, "hace": "camara", "titulo": "lo detecta", "hasta": 84},
+  {"tipo": "paso", "w": 85, "n": 4, "de": 4, "titulo": "vigilante de audio", "hasta": 91, "estilo": "etiqueta"},
+  {"tipo": "herramienta", "w": 92, "hace": "escribe", "titulo": "escucha el vídeo terminado", "hasta": 114},
+  {"tipo": "zoom", "w": 115, "hasta": 123},
+  {"tipo": "cta", "w": 126, "texto": "Cuatro"}
+ ]}

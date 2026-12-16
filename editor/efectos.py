@@ -15,8 +15,19 @@ MODO, VAR, MAPA = sys.argv[1], sys.argv[2], sys.argv[3]
 M = json.load(open(MAPA, encoding='utf-8'))
 C = json.load(open('cortes.json', encoding='utf-8')); WD = C['words']; DUR = C['dur']
 FACE = [o for o in json.load(open('cara.json')) if 'x' in o]
+CROWN = json.load(open('coronilla_multiclass.json')) if os.path.exists('coronilla_multiclass.json') else []
+CUR = ['']   # efecto que se está colocando (para saber si es pantalla o lista)
+# PANTALLAS (14-12, Carmen): ventanas, capturas, documentos, cifras… van más GRANDES y DETRÁS de la cabeza (para eso está la silueta).
+# Las listas de texto también van detrás, pero solo con el borde de abajo tras el pelo: la cabeza nunca tapa una línea.
+PANTALLAS = {'herramienta', 'documento', 'captura', 'burbuja', 'cifra', 'notificaciones', 'texto', 'escrito', 'versiones', 'flotantes', 'collage', 'circulo', 'portada', 'nuestro'}
+
+
+def coronilla(t0, t1):
+    cs = [c['crown'] for c in CROWN if t0 - .1 <= c['t'] <= t1]
+    return sorted(cs)[len(cs) // 2] if cs else None
 W_, H_, FPS = 1080, 1920, 30
-TOP = 200   # por encima tapa la interfaz de Instagram
+TOP = 220   # normas de Pablo 14-12: franjas de Instagram libres: 220 px arriba, 420 abajo, 120 a la derecha
+BOTTOM, DERECHA = 1920 - 420, 1080 - 120
 LOG = []
 
 
@@ -90,7 +101,17 @@ GRAN_SFX = .42
 
 
 def capa(img, t0, t1, cx, cy, anim='pop', z=1, salida='fade'):
-    CAPAS.append(dict(img=img if isinstance(img, tuple) else np.asarray(img.convert('RGBA')).astype(np.float32) / 255, t0=t0, t1=t1, cx=cx, cy=cy, anim=anim, z=z, salida=salida))
+    # LO ARREGLA SOLO (normas de Pablo): nada en las franjas de Instagram. Si una pieza se sale, se mueve; si no cabe, se encoge.
+    if not isinstance(img, tuple) and anim not in ('fondo',):
+        w, h = img.width, img.height; lim_w, lim_h = DERECHA - 40, BOTTOM - TOP
+        if w > lim_w or h > lim_h:
+            LOG.append(f'margen: pieza de {w}x{h} encogida para no tapar las franjas de Instagram') if os.environ.get('VER_MARGEN') else None
+            r = min(lim_w / w, lim_h / h); img = img.resize((max(1, int(w * r)), max(1, int(h * r)))); w, h = img.width, img.height
+        if cx + w / 2 > DERECHA: cx = DERECHA - w / 2
+        if cx - w / 2 < 40: cx = 40 + w / 2
+        if cy - h / 2 < TOP and z >= 0: cy = TOP + h / 2
+        if cy + h / 2 > BOTTOM: cy = BOTTOM - h / 2
+    CAPAS.append(dict(img=img if isinstance(img, tuple) else np.asarray(img.convert('RGBA')).astype(np.float32) / 255, t0=t0, t1=t1, cx=cx, cy=cy, anim=anim, z=z, salida=salida, ef=CUR[0]))
 
 
 def suena(t, n, g=1.0): SONIDOS.append((t, n, g))
@@ -103,8 +124,13 @@ def encaja(img, maxw, maxh):
 
 def zona_caja(zona, t0, t1):
     f = cara(t0, t1)
-    if zona == 'arriba': return 540, TOP, 1000, max(260, f['y0'] - 20)
-    if zona == 'pecho': return 540, f['y1'] + 120, 1000, 1760
+    if zona == 'arriba':
+        cr = coronilla(t0, t1)
+        if CUR[0] in PANTALLAS: y1 = f['y0'] + .3 * (f['y1'] - f['y0'])   # pantalla: baja hasta la frente, detrás de la cabeza
+        elif cr is not None: y1 = cr + 30                                    # lista: solo el borde tras el pelo
+        else: y1 = f['y0'] - 20
+        return 540, TOP, 2 * (DERECHA - 540), max(TOP + 60, y1)
+    if zona == 'pecho': return 540, f['y1'] + 120, 2 * (DERECHA - 540), BOTTOM
     if zona == 'lado': return (f['x1'] + 1060) / 2, f['y0'] + 170, 1060 - f['x1'], f['y1'] + 260
     if zona == 'esquina': return 860, 1300, 380, 1700
     raise ValueError(zona)
@@ -153,7 +179,7 @@ def fin_bloque(w, t0=None, minimo=1.5):
 def _ini(e):   # palabra en la que entra un efecto
     w = e.get('w', (e.get('items') or e.get('lineas') or [[None]])[0][0])
     return w[0] if isinstance(w, list) else w
-INICIOS = sorted(T(_ini(e)) for e in M['efectos'] if e['tipo'] != 'zoom' and _ini(e) is not None)
+INICIOS = sorted(T(_ini(e)) for e in M['efectos'] if e['tipo'] not in ('zoom', 'partida', 'encima') and _ini(e) is not None)   # partida/encima son la respuesta: la caja de lo que se pide sigue
 
 
 def fin_de(e, t0, defecto=3.0):
@@ -752,9 +778,18 @@ def ef_cifra(e):       # cifra o resultado grande con etiqueta
     if not r: return
     if isinstance(r, tuple): t0 = max(t0, r[1]); t1 = r[2] if len(r) > 2 else t1   # espera al titular / se va cuando entra lo siguiente
     z = r if isinstance(r, str) else r[0]
-    card = G.tarjeta(560, 330, 'crema', 30); card.alpha_composite(G.texto(e['etiqueta'].upper(), 32, 'P', 'granate'), (40, 30))
-    big = G.texto(e['texto'], 190, 'G', 'cafe'); big = encaja(big, 500, 230); card.alpha_composite(big, (36, 80))
-    im, cx, cy = colocar(G.shadow(card), z, t0, t1); capa(im, t0, t1, cx, cy, 'pop'); suena(t0, 'pop'); adorno(cx, cy, im, t0, t1, 'asterisco')
+    def _card(txt):
+        card = G.tarjeta(560, 330, 'crema', 30); card.alpha_composite(G.texto(e['etiqueta'].upper(), 32, 'P', 'granate'), (40, 30))
+        big = G.texto(txt, 190, 'G', 'cafe'); big = encaja(big, 500, 230); card.alpha_composite(big, (36, 80)); return G.shadow(card)
+    im, cx, cy = colocar(_card(e['texto']), z, t0, t1)
+    if 'desde' in e and str(e['texto']).isdigit():   # DEMOSTRACIÓN (15-12): «anima un número que suba de 0 a 62» → el número cuenta de verdad
+        a, b = int(e['desde']), int(e['texto']); dur = min(e.get('cuenta', 1.0), (t1 - t0) * .6); k = 14; ts = [t0 + dur * (i / k) ** .6 for i in range(k + 1)]
+        for i in range(k):
+            capa(_card(str(round(a + (b - a) * i / k))), ts[i], ts[i + 1], cx, cy, 'pop' if i == 0 else 'fijo', 1, 'corte'); suena(ts[i], 'clic', .25) if i % 3 == 0 else None
+        capa(im, ts[-1], t1, cx, cy, 'fijo'); suena(ts[-1], 'pop')
+    else:
+        capa(im, t0, t1, cx, cy, 'pop'); suena(t0, 'pop')
+    adorno(cx, cy, im, t0, t1, 'asterisco')
     calla_texto(e['texto'] + ' ' + e['etiqueta'], t0, t1)
 
 
@@ -843,6 +878,24 @@ def ef_antes(e):
     t0 = T(e['w']); t1 = TE(e['hasta']) + .2
     for z in ('arriba', 'lado', 'pecho', 'esquina'): OCUP.append((z, t0, t1, 'antes'))
     OPS.append(dict(op='antes', t0=t0, t1=t1, a=e.get('a', 'antes'), b=e.get('b', 'después'))); ZON['oculta'].append([t0, t1]); suena(t0, 'barrido')
+
+
+def _toma(e, t0, t1):   # otra toma de la grabación original (segundos del original), para las demostraciones
+    if 'toma' not in e or not os.environ.get('ORIGINAL'): return None
+    return dict(seg=float(e['toma']), dur=round(t1 - t0 + .5, 2), arch=f"toma_{e['w']}.mp4")
+
+
+def ef_partida(e):     # DEMOSTRACIÓN (15-12): «divide la pantalla y muestra dos tomas» → la pantalla se parte EN GRANDE con su barra
+    t0 = T(e['w']); t1 = TE(e['hasta']) + .2
+    for z in ('lado', 'pecho', 'esquina'): OCUP.append((z, t0, t1, 'partida'))
+    OPS.append(dict(op='partida', t0=t0, t1=t1, a=e.get('a', 'toma 1'), b=e.get('b', 'toma 2'), toma=_toma(e, t0, t1)))
+    ZON['oculta'].append([t0, t1]); suena(t0, 'barrido')
+
+
+def ef_encima(e):      # DEMOSTRACIÓN (15-12): «pon un vídeo encima de este» → otra toma entra en una ventana a su lado
+    t0 = T(e['w']); t1 = TE(e['hasta']) + .2
+    OCUP.append(('lado', t0, t1, 'encima'))
+    OPS.append(dict(op='encima', t0=t0, t1=t1, toma=_toma(e, t0, t1), lado=e.get('lado', 'derecha'))); suena(t0, 'barrido', .7)
 
 
 def ef_papel(e):       # pantalla de papel: sale la cara, las palabras se colocan en la pantalla
@@ -1063,7 +1116,12 @@ def ef_corte(e):       # el vídeo en bruto con la toma mala: tarjeta del crudo 
 
 EF = {k[3:]: v for k, v in globals().items() if k.startswith('ef_')}
 for e in sorted(M['efectos'], key=lambda e: e.get('prioridad', 5)):
-    EF[e['tipo']](e); ZON['calla'] += e.get('calla', [])
+    CUR[0] = e['tipo']; EF[e['tipo']](e); CUR[0] = ''; ZON['calla'] += e.get('calla', [])
+# lo de arriba que llega a la cabeza va DETRÁS de ella (se pinta y luego se vuelve a poner su silueta encima); el orden entre piezas se mantiene
+for c in CAPAS:
+    if c['z'] < 0 or not c.get('ef') or isinstance(c['img'], tuple) or not hasattr(c['img'], 'shape'): continue
+    h = c['img'].shape[0]; f = cara(c['t0'], c['t1']); cr = coronilla(c['t0'], c['t1']) or f['y0']
+    if c['cy'] < f['y0'] and c['cy'] + h / 2 > cr: c['z'] = c['z'] - 100
 
 # sonido de las piezas de subtítulo (titulares, especiales): lo que se mueve, suena; el subtítulo de diario, nunca
 for s in M.get('sonidos_titulares', []):
@@ -1072,6 +1130,13 @@ for s in M.get('sonidos_titulares', []):
         for k, t in enumerate(np.arange(s[0], s[2], .09)): suena(float(t), f'tecla{k % 4 + 1}', .5)
     else: suena(s[0], s[1], s[2] if len(s) > 2 else 1)
 
+# piezas que caen donde va el subtítulo centrado (debajo de la cara): ahí el subtítulo se calla
+ZON['pecho'] = []
+for c in CAPAS:
+    if isinstance(c['img'], tuple) or not hasattr(c['img'], 'shape') or c.get('z', 0) < 0: continue
+    f = cara(c['t0'], c['t1']); sy = min(f['y0'] + (f['y1'] - f['y0']) * 1.55, BOTTOM - 150)
+    h, w = c['img'].shape[:2]
+    if c['cy'] - h / 2 < sy + 110 and c['cy'] + h / 2 > sy - 110 and c['cx'] - w / 2 < 900 and c['cx'] + w / 2 > 180: ZON['pecho'].append([round(c['t0'], 2), round(c['t1'], 2)])
 json.dump(ZON, open(f'zonas_{VAR}.json', 'w'))
 if MODO == 'plan':
     if os.environ.get('VER_ZONAS'): print('\n'.join(f'{z:8s} {a_:6.2f}-{b_:6.2f} {q}' for z, a_, b_, q in sorted(OCUP, key=lambda o: o[1])))   # quién ocupa cada zona
@@ -1194,6 +1259,26 @@ def txt_img(s, size, k, c):
     return _txt[key]
 
 
+_CARA = json.load(open('cara.json', encoding='utf-8')) if os.path.exists('cara.json') else {}
+CARA_CX = float(np.median([c['x'] + c['w'] / 2 for c in _CARA])) if isinstance(_CARA, list) and _CARA else W_ / 2   # centro de la cara (para partir la pantalla por ella)
+
+
+def frame_toma(op, t):   # lee la otra toma fotograma a fotograma (la saca del original la primera vez)
+    tm = op['toma']
+    if 'cap' not in tm:
+        if not os.path.exists(tm['arch']):
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(tm['seg']), '-i', os.environ['ORIGINAL'], '-t', str(tm['dur']), '-an',
+                            '-vf', f'scale={W_}:{H_}:force_original_aspect_ratio=increase,crop={W_}:{H_},fps={FPS}', '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', tm['arch']])
+        tm['cap'] = cv2.VideoCapture(tm['arch']); tm['i'] = -1; tm['f'] = None
+    i = int((t - op['t0']) * FPS)
+    if i < tm['i']: tm['cap'].set(cv2.CAP_PROP_POS_FRAMES, i); tm['i'] = i - 1
+    while tm['i'] < i:
+        ok, f = tm['cap'].read()
+        if not ok: break
+        tm['f'] = cv2.cvtColor(f, cv2.COLOR_BGR2RGB).astype(np.float32); tm['i'] += 1
+    return tm['f']
+
+
 def aplica_op(fr, raw, t, op):
     x = min(1, (t - op['t0']) / .35, (op['t1'] - t) / .3); e = ease(max(0, x))
     if op['op'] == 'marco':
@@ -1218,6 +1303,26 @@ def aplica_op(fr, raw, t, op):
         cap = palabras_dichas(t)
         if cap: pega(bg, txt_img(cap, 58, 'P', 'crema'), 540, 1700)
         return bg
+    if op['op'] in ('partida', 'encima'):
+        otra = frame_toma(op, t) if op['toma'] else None
+        if otra is None: otra = raw
+    if op['op'] == 'partida':   # izquierda: la otra toma · derecha: esta; la barra entra desde la izquierda y se va
+        cx_cara = int(np.clip(CARA_CX, 270, W_ - 270)); out = raw.copy()
+        izq = otra[:, cx_cara - 270:cx_cara + 270]; der = raw[:, cx_cara - 270:cx_cara + 270]
+        out[:, :540] = izq; out[:, 540:] = der
+        xb = int(540 * e); res = raw.copy(); res[:, :xb] = out[:, :xb]
+        if xb >= 540: res = out
+        res[:, max(0, xb - 7):xb + 7] = G.PAL['crema']
+        if e > .6:
+            al = min(1, (e - .6) * 3)
+            for k, lab in enumerate((op['a'], op['b'])): pega(res, np.asarray(G.etiqueta(lab, 56, 'crema', 'granate', 'P', [-2, 2][k])).astype(np.float32) / 255, 270 + 540 * k, 330, 1, al)
+        cap = palabras_dichas(t)
+        if cap: pega(res, txt_img(cap, 58, 'P', 'crema'), 540, 1560)
+        return res
+    if op['op'] == 'encima':    # ventana con la otra toma, al lado de la cara (nunca encima de ella)
+        w2 = 330; h2 = int(w2 * 16 / 9); v = redondea(cv2.resize(otra, (w2, h2)), 26)
+        x = (W_ - 40 - w2 / 2) if op['lado'] == 'derecha' else (40 + w2 / 2); y = 420 + h2 / 2 + 80 * (1 - e)
+        out = fr.copy(); pega(out, v, x, y, .85 + .15 * e, e, 2 if op['lado'] == 'derecha' else -2); return out
     if op['op'] == 'lista_papel':   # Solange: cabecera grande, puntos grandes, todo el bloque centrado en la pantalla
         bg = PAPEL['cuadros'].copy(); n = len(op['items']); lh = 150
         y0 = 960 - (n * lh + (200 if op['titulo'] else 0)) / 2
@@ -1311,10 +1416,18 @@ pout.stdin.close(); pout.wait()
 # sonido: voz + efectos cortos (al nivel que miden las referencias: se oyen, pero no tapan)
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', f'{NOMBRE}_{VAR}.mp4', '-vn', '-ac', '1', '-ar', '48000', '_voz.wav'])
 with wave.open('_voz.wav') as w: voz = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32767
-lib = S.cargar(); mix = voz.copy(); GRAN_SFX = .75 * np.percentile(np.abs(voz), 99.7)   # el pico de un efecto ≈ los picos de la voz
+lib = S.cargar(); mix = voz.copy(); GRAN_SFX = .25 * np.percentile(np.abs(voz), 99.7)   # normas de Pablo: los efectos al menos 10 dB por debajo de la voz
 for t, nm, g in SONIDOS:
     s = lib[nm] / (np.abs(lib[nm]).max() + 1e-9) * g * GRAN_SFX; i = int(t * S.SR)
     if 0 <= i < len(mix): mix[i:i + len(s)] += s[:len(mix) - i]
 mix /= max(1, np.abs(mix).max() / .98); S.write('_mezcla.wav', mix)
-subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out_v, '-i', '_mezcla.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', f'{NOMBRE}_{VAR}_efx.mp4'])
+def _lineal():   # -15 LUFS con UNA ganancia fija (dos pasadas): no sube el ruido de fondo de las pausas ni del final
+    o = subprocess.run(['ffmpeg', '-hide_banner', '-i', '_mezcla.wav', '-af', 'loudnorm=I=-15:TP=-1:LRA=20:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
+    j = json.loads(o[o.rindex('{'):o.rindex('}') + 1])
+    return (f"loudnorm=I=-15:TP=-1:LRA=20:linear=true:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
+            f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}")
+subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', out_v, '-i', '_mezcla.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', _lineal(), '-ar', '48000', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', f'{NOMBRE}_{VAR}_efx.mp4'])   # volumen objetivo -15 LUFS
+# para la comprobación automática: dónde está cada pieza y cada sonido
+json.dump({'capas': [dict(t0=round(c['t0'], 2), t1=round(c['t1'], 2), x0=round(c['cx'] - c['img'].shape[1] / 2), y0=round(c['cy'] - c['img'].shape[0] / 2), x1=round(c['cx'] + c['img'].shape[1] / 2), y1=round(c['cy'] + c['img'].shape[0] / 2), z=c['z']) for c in CAPAS if not isinstance(c['img'], tuple) and hasattr(c['img'], 'shape')],
+           'sonidos': [dict(t=round(t, 3), n=nm, dur=round(len(lib[nm]) / S.SR, 3), g=g) for t, nm, g in SONIDOS], 'gran': float(GRAN_SFX)}, open(f'piezas_{VAR}.json', 'w'))
 print('\n'.join(LOG) or 'sin choques'); print(n, 'fotogramas ·', len(CAPAS), 'piezas ·', len(SONIDOS), 'sonidos')
